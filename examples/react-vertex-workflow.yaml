@@ -32,8 +32,8 @@ jobs:
 
           tone: Be as polite as possible while also being friendly
 
-          llm-model: 'gemini-2.0-flash'
-          llm-location: 'us-central1' 
+          llm-model: 'gemini-3.5-flash'
+          llm-location: 'global' # Gemini 3+ models are served from the global location
 
       - name: Get commit info
         id: commit-info

@@ -114,11 +114,12 @@ jobs:
             Canvas: The area where users create their work.
             Export: The action of saving work to a file.
 
-         tone: Be as polite as possible while also being friendly
+          tone: Be as polite as possible while also being friendly
 
           # === Optional: LLM Specifics ===
-          # llm-model: 'gemini-1.5-flash' # e.g., 'gpt-4o', 'gemini-1.5-pro' (uses provider default if unset)
-          llm-location: 'us-central1' # For Vertex AI
+          # llm-model: 'gemini-3.5-flash' # e.g., 'gpt-6.1-terra', 'gemini-3.1-pro-preview' (uses provider default if unset)
+          # llm-location: 'global' # For Vertex AI. Defaults to 'global' for Gemini 3+ models
+          # llm-reasoning-level: 'low' # For reasoning models, e.g., 'low', 'medium', 'high'
 
       - name: Get commit info
         id: commit-info
@@ -179,15 +180,16 @@ Here's a detailed breakdown of the inputs for locawise-action:
 | context | Crucial for quality! Detailed instructions for the AI about your application's domain, purpose, target audience, and any specific stylistic requirements. Multi-line input is supported. | false | '' |
 | glossary | Define specific terms and their exact required translations. Provide as a YAML formatted string (e.g., "term1: translation1\nterm2: translation2"). Multi-line input is supported. | false | '' |
 | tone | A description of the desired tone for the translations (e.g., "Formal and professional", "Playful and witty", "Neutral"). | false | '' |
-| llm-model | The specific LLM model name from the provider (e.g., gpt-4o, gemini-1.5-flash). If omitted, Locawise uses a default model from the selected provider. | false | '' |
-| llm-location | The geographic location or region for the LLM API endpoint, this is required for Vertex AI (e.g., us-central1, europe-west1). | false | '' |
+| llm-model | The specific LLM model name from the provider (e.g., gpt-6.1-terra, gemini-3.5-flash). If omitted, Locawise uses a default model from the selected provider: `gpt-6.1-terra` for OpenAI and `gemini-3.5-flash-lite` for Vertex AI. | false | '' |
+| llm-reasoning-level | How much a reasoning model (GPT-5.1+ or Gemini 3+) reasons before answering (e.g., low, medium, high). It is passed to the provider as is, so check which levels your model supports. Reasoning models default to `low`, except GPT-5.1 to GPT-5.4, which only reason when it is set. | false | '' |
+| llm-location | The geographic location or region for the Vertex AI endpoint (e.g., global, us-central1, europe-west1). If omitted, it defaults to `global` for Gemini 3 and later models and to `europe-west1` for earlier ones. Gemini 3+ models may not be offered in regional locations. | false | '' |
 
 ## Choosing Your LLM Provider
 
 Locawise supports:
 
-- **OpenAI**: Access to powerful models like GPT-4o, GPT-4, GPT-3.5-turbo. Requires an `OPENAI_API_KEY`.
-- **Google Vertex AI**: Access to efficient and capable models like Gemini (e.g., gemini-1.5-flash, gemini-1.5-pro). Requires a `VERTEX_AI_SERVICE_ACCOUNT_KEY_BASE64` (the Base64 encoded JSON service account key).
+- **OpenAI**: Access to powerful models like `gpt-6.1-terra` (default), `gpt-6.1-sol` and `gpt-6-luna`. Reasoning models (GPT-5.1 and later) are supported. Requires an `OPENAI_API_KEY`.
+- **Google Vertex AI**: Access to efficient and capable models like `gemini-3.5-flash-lite` (default), `gemini-3.5-flash` and `gemini-3.1-pro-preview`. Reasoning models (Gemini 3 and later) are supported and are served from the `global` location by default. Requires a `VERTEX_AI_SERVICE_ACCOUNT_KEY_BASE64` (the Base64 encoded JSON service account key).
 
 You can provide secrets for the provider that you want to use.
 
@@ -200,7 +202,7 @@ You can provide secrets for the provider that you want to use.
 
 ### Behind the Scenes
 
-Want to understand how Locawise works under the hood? Visit the main Locawise Python package repository at [https://github.com/aemresafak/locawise](https://github.com/aemresafak/locawise) to learn about the core implementation, contribute to the underlying functionality, or report issues with the translation engine itself. This action uses locawise 1.3.1.
+Want to understand how Locawise works under the hood? Visit the main Locawise Python package repository at [https://github.com/aemresafak/locawise](https://github.com/aemresafak/locawise) to learn about the core implementation, contribute to the underlying functionality, or report issues with the translation engine itself. This action uses locawise 1.4.0.
 
 
 
