@@ -38,11 +38,15 @@ inputs:
     required: false
     default: ''
   llm-model:
-    description: 'The specific model name from the provider (e.g., gpt-4o, gemini-1.5-flash). If omitted, locawise will use a default.'
+    description: 'The specific model name from the provider (e.g., gpt-6.1-terra, gemini-3.5-flash). If omitted, locawise will use a default.'
+    required: false
+    default: ''
+  llm-reasoning-level:
+    description: 'How much a reasoning model reasons before answering (e.g., low, medium, high). Passed to the provider as is. Reasoning models default to low, except GPT-5.1 to GPT-5.4, which only reason when it is set.'
     required: false
     default: ''
   llm-location:
-    description: 'The geographic location or region for the LLM API endpoint, if applicable (e.g., for Vertex AI).'
+    description: 'The geographic location or region for the Vertex AI endpoint (e.g., global, us-central1). Defaults to global for Gemini 3+ models and europe-west1 for earlier ones.'
     required: false
     default: ''
 outputs:
@@ -70,6 +74,7 @@ runs:
         INPUT_TONE: ${{ inputs.tone }}
         INPUT_LLM_MODEL: ${{ inputs.llm-model }}
         INPUT_LLM_LOCATION: ${{ inputs.llm-location }}
+        INPUT_LLM_REASONING_LEVEL: ${{ inputs.llm-reasoning-level }}
       run: |
         # Create or overwrite i18n.yaml with the version
         printf "version: v1.0\n" > i18n.yaml
@@ -118,6 +123,10 @@ runs:
 
         if [[ -n "$INPUT_LLM_LOCATION" ]]; then
           printf "llm-location: %s\n" "$INPUT_LLM_LOCATION" >> i18n.yaml
+        fi
+
+        if [[ -n "$INPUT_LLM_REASONING_LEVEL" ]]; then
+          printf "llm-reasoning-level: %s\n" "$INPUT_LLM_REASONING_LEVEL" >> i18n.yaml
         fi
 
     - name: Decode Vertex AI Service Account Key for Vertex AI
